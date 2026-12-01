@@ -1,8 +1,8 @@
 # ExtPeak
 
 <p align="center">
-  <strong>Aplikasi pengelola arsip dan ekstraksi modern untuk Windows 10/11 64-bit — ditulis murni dengan Rust.</strong><br>
-  Portable · 100% Offline · Tanpa Telemetri · Tanpa Library C/C++ atau DLL Pihak Ketiga
+  <strong>A modern, fast, and secure archive manager & extractor for 64-bit Windows 10/11 — written in pure Rust.</strong><br>
+  Portable & Installer · 100% Offline · Zero Telemetry · No C/C++ Libraries or Third-Party DLLs
 </p>
 
 <p align="center">
@@ -14,124 +14,125 @@
 
 ---
 
-## Pengenalan
+## Overview
 
-**ExtPeak** adalah software arsip dan ekstraksi file modern untuk **Windows 10/11 64-bit** yang dirancang dengan antarmuka minimalis ala **Windows 11 (Fluent / WinUI 3)** dan dibangun sepenuhnya menggunakan **Rust murni** (`eframe`/`egui`).
+**ExtPeak** is a modern archive and file extraction utility for **Windows 10 and Windows 11 (64-bit)**. Built from the ground up in **pure Rust** (`eframe`/`egui`), it pairs a clean **Windows 11 Fluent-inspired interface** with strong security defaults, high performance on large archives, and a full-featured command-line interface (CLI).
 
-ExtPeak hadir sebagai satu file `.exe` portable yang ringan, cepat, aman, dan bekerja **100% offline** tanpa telemetri, tanpa iklan, serta tanpa ketergantungan pada library C/C++ atau DLL eksternal.
+Unlike traditional archive tools that rely on external C/C++ DLLs or bundle telemetry, ExtPeak ships as a self-contained binary that works **100% offline**—available both as a **64-bit Windows Installer** and a **single-file Portable `.exe`**.
 
-### Mengapa ExtPeak?
-- **Pure Rust & Portable**: Satu binary `extpeak.exe` yang siap dijalankan di mana saja tanpa instalasi wajib.
-- **Tampilan Modern Windows 11**: Mendukung tema **Terang**, **Gelap**, dan **Ikuti Sistem**, tipografi **Segoe UI**, serta transisi antarmuka yang halus.
-- **Keamanan Ketat**: Dilengkapi proteksi anti **Zip Slip**, deteksi **Zip Bomb**, perlindungan symlink/junction, pembersihan password di memori dengan `zeroize`, serta penerusan *Mark-of-the-Web (MotW)*.
-- **GUI & CLI Lengkap**: Nyaman dipakai melalui antarmuka grafis maupun skrip/terminal dengan alias ala 7-Zip (`l`, `t`, `x`, `a`, `h`).
+### Key Highlights
+- **Pure Rust & Self-Contained**: No external runtime, no third-party DLLs, and zero telemetry.
+- **Windows 11 Design**: Clean Light, Dark, and System-following themes with instant switching, **Segoe UI** typography, and smooth transitions.
+- **Built-In Safety**: Protects against **Zip Slip**, **Zip Bombs**, unsafe symlinks/junctions, and keeps passwords cleared in memory using `zeroize`.
+- **Fast on Large Archives**: Smoothly browses and filters archives with **100,000+ entries**.
+- **GUI + CLI**: Use the visual Explorer-style interface or automate tasks from PowerShell/CMD with 7-Zip-style shortcuts (`l`, `t`, `x`, `a`, `h`).
 
 ---
 
-## Tangkapan Layar
+## Screenshots
 
-### Beranda & Riwayat Arsip
-![Beranda ExtPeak](docs/screenshots/beranda.png)
+### Home & Recent Archives
+![ExtPeak Home](docs/screenshots/beranda.png)
 
-### Penjelajah Arsip (Tema Gelap & Terang)
-| Tema Gelap | Tema Terang |
+### Archive Explorer (Dark & Light Themes)
+| Dark Theme | Light Theme |
 | :---: | :---: |
 | ![Explorer Dark](docs/screenshots/explorer-dark.png) | ![Explorer Light](docs/screenshots/explorer-light.png) |
 
-### Pengaturan
-![Pengaturan ExtPeak](docs/screenshots/pengaturan.png)
+### Settings
+![ExtPeak Settings](docs/screenshots/pengaturan.png)
 
 ---
 
-## Unduh & Instalasi
+## Download & Installation
 
-Unduh binary `extpeak.exe` siap pakai dari halaman **[GitHub Releases](https://github.com/zypherianastrid/ExtPeak/releases)**:
+Download the latest release from **[GitHub Releases](https://github.com/zypherianastrid/ExtPeak/releases)**:
 
-1. Unduh `extpeak.exe` dari release terbaru.
-2. Jalankan langsung sebagai aplikasi **portable** (tidak perlu instalasi).
-3. *(Opsional)* Aktifkan integrasi menu konteks Windows Explorer dan asosiasi file langsung dari tab **Pengaturan** di dalam aplikasi.
+| Package | Description |
+| :--- | :--- |
+| **`ExtPeak-Setup-0.1.0-x64.exe`** *(Recommended)* | **64-bit Windows Installer** (Inno Setup). Installs ExtPeak to Program Files, optionally creates a desktop shortcut, and configures Windows Explorer context menu & file associations. |
+| **`extpeak.exe`** | **Portable 64-bit executable**. Run directly from any folder or USB drive with zero installation required. |
+
+> **Tip:** You can toggle Windows Explorer context menu integration and archive file associations at any time in **Settings** (per-user `HKCU` registration, without forcing default app overrides).
 
 ---
 
-## Format yang Didukung
+## Supported Formats
 
-| Format | Ekstrak | Buat | Keterangan |
+| Format | Extract | Create | Notes |
 | :--- | :---: | :---: | :--- |
-| **ZIP** | Ya | Ya | Termasuk enkripsi AES-256 & multi-volume `.z01` / `.001` |
-| **7Z** | Ya | Ya | LZMA2, AES-256, dan enkripsi header |
-| **TAR / TAR.GZ / TAR.XZ / TAR.BZ2 / TAR.ZST** | Ya | Ya | Termasuk rantai volume `.001` |
-| **GZ / XZ / BZ2 / ZST** | Ya | Ya | Stream kompresi satu file |
-| **RAR4 / RAR5** | Ya | Ya (RAR5) | Mendukung arsip berpassword dan multi-volume native |
-| **LZIP** | Ya | Ya | Stream terkompresi |
-| **CAB** | Ya | Tidak | MSZIP, LZX, tanpa kompresi |
-| **ISO 9660** | Ya | Tidak | Image disk ISO |
-| **ARJ / LZH / LHA / Z / JAR / ZIPX / UUE** | Ya | Tidak | Berbagai format arsip klasik & khusus |
-| **Self-extracting `.exe`** | Ya | Tidak | Arsip ZIP/7Z/RAR tertanam |
+| **ZIP** | Yes | Yes | Supports AES-256 encryption & split volumes (`.z01` / `.001`) |
+| **7Z** | Yes | Yes | LZMA2 compression, AES-256 encryption, and header encryption |
+| **TAR / TAR.GZ / TAR.XZ / TAR.BZ2 / TAR.ZST** | Yes | Yes | Supports split `.001` chains |
+| **GZ / XZ / BZ2 / ZST** | Yes | Yes | Single-file compression streams |
+| **RAR4 / RAR5** | Yes | Yes (RAR5) | Supports password-protected & native multi-volume archives |
+| **LZIP** | Yes | Yes | Single-file compressed stream |
+| **CAB** | Yes | No | MSZIP, LZX, and uncompressed |
+| **ISO 9660** | Yes | No | Optical disc image extraction |
+| **ARJ / LZH / LHA / Z / JAR / ZIPX / UUE** | Yes | No | Legacy & specialized archive formats |
+| **Self-Extracting `.exe`** | Yes | No | Embedded ZIP / 7Z / RAR archives |
 
-> Format dideteksi terutama dari *magic bytes*; ekstensi hanya dipakai untuk membedakan stream tunggal dari TAR terkompresi (misalnya `.gz` vs `.tar.gz`).
-
----
-
-## Fitur Utama
-
-- **Penjelajah Isi Arsip Cepat**: Navigasi folder bertingkat, *breadcrumb*, kolom Nama/Ukuran/Terkompresi/Tanggal/CRC, pengurutan (*sort*), pencarian real-time (`Ctrl+F`), dan *multi-select* — tetap responsif untuk **100.000+ entri**.
-- **Ekstraksi Fleksibel & Cerdas**: Ekstrak semua atau item terpilih dengan mode *Smart Extraction* (menghindari folder ganda otomatis), dialog konflik (Timpa / Lewati / Ganti Nama), serta opsi **buka folder otomatis** setelah ekstraksi selesai.
-- **Pembuatan Arsip & Split Volume**: Buat arsip ZIP, RAR5, 7Z, TAR (+ GZ/XZ/BZ2/ZST), maupun stream tunggal dengan pilihan level kompresi, proteksi password, enkripsi header, dan pembelahan multi-volume (`.001`, `.002`, ...).
-- **Uji Integritas & Antrean Job**: Verifikasi integritas arsip sebelum ekstrak, antrean beberapa pekerjaan berurutan dengan progress per file + total, kecepatan, ETA, jeda (*pause*), dan batal (*cancel*).
-- **Hash File Terintegrasi**: Hitung checksum **CRC32, MD5, SHA-1, SHA-256, SHA-512, dan BLAKE2b** melalui dialog GUI maupun CLI.
-- **Bilingual & Adaptif**: Mendukung bahasa **Indonesia** dan **English**, tema **Terang / Gelap / Ikuti Sistem** dengan pergantian instan, serta penyimpanan pengaturan otomatis.
-- **Integrasi Windows Explorer**: Menu konteks dan asosiasi file opsional per-user (`HKCU`) yang tidak memaksa mengubah aplikasi default Anda.
+> Formats are detected primarily by magic bytes; file extensions are only used to distinguish single streams from compressed TAR archives (e.g., `.gz` vs `.tar.gz`).
 
 ---
 
-## Keamanan
+## Features
 
-- **Anti Zip Slip**: Path absolut, traversal `..`, dan *drive letter* di dalam entri arsip ditolak.
-- **Perlindungan Symlink/Junction**: Tautan tidak diikuti keluar dari direktori tujuan ekstraksi.
-- **Deteksi Zip Bomb**: Mendeteksi rasio kompresi mencurigakan dan meminta konfirmasi pengguna sebelum melanjutkan.
-- **Sanitasi Path Windows**: Menangani nama file terlarang Windows dan *Alternate Data Streams (ADS)*.
-- **Proteksi Password**: Password tidak pernah ditulis ke disk atau log, dan dihapus dari memori menggunakan `zeroize`.
-- **Ketahanan Error**: File parsial dibersihkan saat proses gagal/dibatalkan, dan arsip rusak tidak menyebabkan aplikasi crash.
+- **Fast Archive Explorer**: Nested folder navigation, breadcrumb bar, sortable columns (Name, Size, Compressed, Date, CRC), real-time search (`Ctrl+F`), and multi-selection — tested to stay responsive with **100,000+ entries**.
+- **Smart & Flexible Extraction**: Extract all or selected items to the archive folder, current folder, or a custom destination. Includes **Smart Extraction** (prevents duplicate nested folders), conflict resolution (Overwrite / Skip / Rename), and an option to **automatically open the destination folder** once extraction finishes.
+- **Archive Creation & Split Volumes**: Create ZIP, RAR5, 7Z, TAR (+ GZ/XZ/BZ2/ZST), or single-file compressed streams with configurable compression levels, password protection, header encryption, and split volumes (`.001`, `.002`, ...).
+- **Integrity Testing & Job Queue**: Verify archive integrity before extracting, queue multiple jobs sequentially with per-file and overall progress, transfer speed, ETA, pause/resume, and cancel controls.
+- **Built-In File Hashing**: Compute **CRC32, MD5, SHA-1, SHA-256, SHA-512, and BLAKE2b** checksums from both the GUI dialog and the CLI.
+- **Bilingual & Auto-Saving Settings**: Instant switching between **English** and **Indonesian**, **Light / Dark / System** themes, and automatic saving of all settings.
 
 ---
 
-## Penggunaan CLI
+## Security
+
+- **Anti Zip Slip**: Rejects absolute paths, `..` traversal, and drive letters inside archive entries.
+- **Symlink & Junction Protection**: Prevents symlinks/junctions from escaping the extraction target directory.
+- **Zip Bomb Detection**: Flags suspicious compression ratios and prompts for explicit user confirmation.
+- **Windows Path Sanitization**: Safely handles reserved Windows filenames and Alternate Data Streams (ADS), and propagates *Mark-of-the-Web (MotW)*.
+- **Memory-Safe Secrets**: Passwords are never written to disk or logs and are wiped from memory with `zeroize`.
+- **Resilient Error Handling**: Partial output files are cleaned up on failure or cancellation, and malformed archives never crash the application.
+
+---
+
+## CLI Usage
 
 ```text
-extpeak                              Buka GUI
-extpeak <arsip>                      Buka GUI dengan arsip tertentu
-extpeak list <arsip>                 Tampilkan daftar isi arsip (alias: l)
-extpeak test <arsip>                 Uji integritas arsip (alias: t)
-extpeak x <arsip> [-o <folder>] [-p <password>] [--allow-suspicious] [--here] [--to-folder] [--smart]
-extpeak a <arsip> <file...> [-p <password>] [--level N] [--encrypt-header] [-v <ukuran>]
+extpeak                              Launch GUI
+extpeak <archive>                    Open an archive in the GUI
+extpeak list <archive>               List archive contents (alias: l)
+extpeak test <archive>               Test archive integrity (alias: t)
+extpeak x <archive> [-o <dir>] [-p <password>] [--allow-suspicious] [--here] [--to-folder] [--smart]
+extpeak a <archive> <files...> [-p <password>] [--level N] [--encrypt-header] [-v <size>]
 extpeak hash <file> [--algo crc32,md5,sha1,sha256,sha512,blake2b]   (alias: h)
-extpeak --unregister-integration     Hapus menu konteks & asosiasi Explorer
+extpeak --unregister-integration     Remove Windows Explorer context menu & file associations
 extpeak --set-integration-toggles context-menu=on/off associations=on/off
 ```
 
 ---
 
-## Build dari Source
+## Building from Source
 
-Membutuhkan **Rust stable** (MSRV 1.93+) dan target `x86_64-pc-windows-msvc`:
+Requires **Rust stable** (MSRV 1.93+) and the `x86_64-pc-windows-msvc` target:
 
 ```bash
 rustup target add x86_64-pc-windows-msvc
 cargo build --release --target x86_64-pc-windows-msvc
 ```
 
-Binary hasil kompilasi akan tersedia di `target/x86_64-pc-windows-msvc/release/extpeak.exe` (atau `target/release/extpeak.exe` bila build tanpa flag `--target`).
+To build both the **portable package** and the **64-bit Inno Setup installer** in `dist\`, run:
 
-Untuk membuat paket portable dan installer Windows (Inno Setup 6), jalankan `build.bat` untuk menghasilkan paket di folder `dist\`.
+```bat
+build.bat
+```
 
----
-
-## English Summary
-
-**ExtPeak** is a pure-Rust archive and extraction tool for 64-bit Windows 10/11 featuring a modern Windows 11-inspired UI (`eframe`/`egui`). It supports ZIP, 7Z, TAR (including TAR.ZST), single-file GZ/XZ/BZ2/ZST/LZIP streams, and extraction for RAR4/RAR5, CAB, ISO 9660, ARJ, LZH, and more — with password encryption, split-volume creation, file hashing, smart extraction, integrity testing, a job queue, instant light/dark themes, Indonesian/English UI, per-user Explorer integration, and a full CLI.
+`build.bat` compiles the release binary, stages `dist\ExtPeak-Portable-x64\`, installs Inno Setup 6 via `winget` if missing, and outputs `dist\ExtPeak-Setup-0.1.0-x64.exe` along with its SHA-256 checksum.
 
 ---
 
-## Lisensi
+## License
 
-Proyek ini dirilis di bawah lisensi [MIT](Cargo.toml).
+Released under the [MIT License](Cargo.toml).
