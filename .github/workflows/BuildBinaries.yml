@@ -1,0 +1,55 @@
+name: Build Binaries
+
+on:
+  push:
+    paths-ignore:
+      - 'Documents/**'
+      - '**/*.md'
+  pull_request:
+    paths-ignore:
+      - 'Documents/**'
+      - '**/*.md'
+
+jobs:
+  build:
+    runs-on: windows-latest
+    env:
+      POWERSHELL_TELEMETRY_OPTOUT: 1
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          submodules: 'recursive'
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: x86_64-pc-windows-msvc
+      - name: Install Inno Setup
+        run: choco install innosetup -y --no-progress
+      - name: Test
+        run: cargo test --locked
+      - name: Build
+        run: |
+          New-Item -ItemType Directory -Force Output | Out-Null
+          .\build.bat 2>&1 | Tee-Object -FilePath Output\BuildBinaries.log
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Upload Installer
+        uses: actions/upload-artifact@v7
+        with:
+          name: ExtPeak_Mainline_Installer
+          path: dist/ExtPeak-Setup-*-x64.exe
+      - name: Upload Build Log
+        uses: actions/upload-artifact@v7
+        if: '!cancelled()'
+        with:
+          name: ExtPeak_Mainline_BuildLog
+          path: Output/BuildBinaries.log
+      - name: Upload Portable Binaries
+        uses: actions/upload-artifact@v7
+        with:
+          name: ExtPeak_Mainline_PortableBinaries
+          path: dist/ExtPeak-Portable-x64
+      - name: Upload Debug Symbols
+        uses: actions/upload-artifact@v7
+        with:
+          name: ExtPeak_Mainline_DebugSymbols
+          path: target/x86_64-pc-windows-msvc/release/extpeak.pdb
+          if-no-files-found: ignore

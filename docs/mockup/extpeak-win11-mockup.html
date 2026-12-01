@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><title>ExtPeak — Mockup Windows 11</title>
+<style>
+:root{--mica:#f3f3f3;--card:#fff;--text:#1b1b1b;--muted:#5d5d5d;--accent:#0067c0;--accent-h:#005daa;--border:#e5e5e5;--hover:#f0f0f0;--sel:#e8f2fb;--danger:#c42b1c}
+*{box-sizing:border-box;font-family:"Segoe UI Variable Text","Segoe UI",system-ui,sans-serif}
+body{margin:0;background:#dcdcdc;color:var(--text)}
+.win{width:1180px;height:760px;margin:16px auto;background:var(--mica);border:1px solid #bdbdbd;border-radius:8px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 12px 40px rgba(0,0,0,.25)}
+.titlebar{height:40px;display:flex;align-items:center;gap:10px;padding:0 12px;font-size:13px}
+.logo{width:18px;height:18px;border-radius:4px;background:linear-gradient(135deg,#0e9f8e,#0067c0);display:inline-block}
+.body{flex:1;display:flex;min-height:0}
+.nav{width:240px;padding:8px;display:flex;flex-direction:column;gap:2px}
+.nav button{display:flex;gap:12px;align-items:center;padding:9px 12px;border:0;background:transparent;border-radius:6px;font-size:14px;text-align:left;cursor:pointer;color:var(--text)}
+.nav button:hover{background:var(--hover)}
+.nav button.active{background:var(--sel)}
+.nav button.active::before{content:"";width:3px;height:16px;border-radius:2px;background:var(--accent);margin-left:-8px}
+.nav .sp{flex:1}
+.main{flex:1;display:flex;flex-direction:column;min-width:0;padding:4px 16px 12px 4px}
+.cmd{display:flex;gap:6px;align-items:center;padding:8px 4px}
+.cmd button,.btn{padding:7px 14px;border:1px solid var(--border);background:var(--card);border-radius:6px;font-size:14px;cursor:pointer}
+.cmd button:hover,.btn:hover{background:var(--hover)}
+.primary{background:var(--accent)!important;color:#fff;border-color:var(--accent)!important}
+.primary:hover{background:var(--accent-h)!important}
+.search{margin-left:auto;width:260px;padding:7px 12px;border:1px solid var(--border);border-radius:6px;font-size:14px;background:var(--card)}
+.card{background:var(--card);border:1px solid var(--border);border-radius:8px}
+.list{flex:1;overflow:hidden}
+.row{display:grid;grid-template-columns:32px 1fr 110px 110px 130px;gap:8px;padding:9px 14px;font-size:14px;align-items:center}
+.row.head{color:var(--muted);font-size:12px;border-bottom:1px solid var(--border)}
+.row.sel{background:var(--sel)}
+.row:hover{background:var(--hover)}
+.status{padding:8px 6px;font-size:12px;color:var(--muted)}
+h1{font-size:28px;font-weight:600;margin:10px 4px 4px}
+.sub{color:var(--muted);font-size:14px;margin:0 4px 14px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:4px}
+.tile{padding:16px;cursor:pointer}.tile:hover{background:var(--hover)}
+.tile b{font-size:15px}.tile p{color:var(--muted);font-size:13px;margin:6px 0 0}
+dialog{border:1px solid var(--border);border-radius:8px;padding:0;width:560px;box-shadow:0 16px 48px rgba(0,0,0,.3)}
+dialog::backdrop{background:rgba(0,0,0,.32)}
+.dlg{padding:22px}.dlg h2{margin:0 0 4px;font-size:20px;font-weight:600}
+.dlg .sub2{color:var(--muted);font-size:13px;margin-bottom:16px}
+.field{margin:12px 0}.field label{display:block;font-size:13px;margin-bottom:6px}
+.field input,.field select{width:100%;padding:8px 12px;border:1px solid var(--border);border-bottom:2px solid var(--accent);border-radius:6px;font-size:14px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}.seg button{padding:6px 12px;border:1px solid var(--border);background:var(--card);border-radius:6px;cursor:pointer}
+.seg button.on{background:var(--accent);color:#fff}
+.dlgfoot{display:flex;justify-content:flex-end;gap:8px;padding:16px 22px;background:var(--mica)}
+.setrow{display:flex;justify-content:space-between;align-items:center;padding:16px;margin:8px 4px}
+.setrow p{color:var(--muted);font-size:13px;margin:4px 0 0}
+.switch{width:40px;height:20px;border-radius:10px;background:var(--accent);position:relative;flex:none}
+.switch::after{content:"";position:absolute;right:3px;top:3px;width:14px;height:14px;border-radius:50%;background:#fff}
+.switch.off{background:#d6d6d6}.switch.off::after{left:3px;right:auto}
+.infobar{margin:8px 4px;padding:12px 16px;border-radius:6px;background:#fff4ce;border:1px solid #f0d98c;font-size:14px}
+.hidden{display:none}
+</style></head><body>
+<div class="win">
+ <div class="titlebar"><span class="logo"></span> ExtPeak</div>
+ <div class="body">
+  <nav class="nav">
+   <button class="active" onclick="show('home',this)">⌂ Beranda</button>
+   <button onclick="show('explorer',this)">▤ Arsip</button>
+   <button onclick="show('home',this)">◷ Riwayat</button>
+   <div class="sp"></div>
+   <button onclick="show('settings',this)">⚙ Pengaturan</button>
+  </nav>
+  <div class="main">
+   <section id="home">
+    <h1>Beranda</h1><p class="sub">Buka arsip atau buat arsip baru. Format: ZIP, RAR, 7Z, CAB, ARJ, LZH, TAR, ISO, JAR, dan lainnya.</p>
+    <div class="cmd"><button class="primary" onclick="show('explorer')">Buka arsip</button><button onclick="dlg('create')">Buat arsip</button></div>
+    <div class="grid">
+     <div class="card tile" onclick="show('explorer')"><b>proyek-akhir.zip</b><p>ZIP · 2 file · baru saja</p></div>
+     <div class="card tile"><b>cadangan.rar</b><p>RAR · 148 file</p></div>
+     <div class="card tile"><b>driver.cab</b><p>CAB · 12 file</p></div>
+     <div class="card tile"><b>gambar.iso</b><p>ISO · 1.204 file</p></div>
+     <div class="card tile"><b>arsip-lama.arj</b><p>ARJ · 8 file</p></div>
+     <div class="card tile"><b>data.lz</b><p>LZIP · 1 file</p></div>
+    </div>
+   </section>
+   <section id="explorer" class="hidden">
+    <div class="cmd">
+     <button class="primary" onclick="dlg('extract')">Ekstrak</button><button>Uji</button>
+     <button onclick="dlg('hash')">Hash</button><button onclick="dlg('create')">Buat</button>
+     <input class="search" placeholder="Cari file">
+    </div>
+    <div class="card list">
+     <div class="row head"><span></span><span>Nama</span><span>Ukuran</span><span>Terkompresi</span><span>Diubah</span></div>
+     <div class="row sel"><span>▸</span><span>proyek/src/main.rs</span><span>1,2 KB</span><span>640 B</span><span>01 Des 2026</span></div>
+     <div class="row"><span>▸</span><span>proyek/README.md</span><span>840 B</span><span>512 B</span><span>01 Des 2026</span></div>
+     <div class="row"><span>▸</span><span>proyek/assets/logo.png</span><span>48 KB</span><span>47 KB</span><span>30 Nov 2026</span></div>
+    </div>
+    <div class="status">proyek-akhir.zip · ZIP · 3 file dipilih 1</div>
+   </section>
+   <section id="settings" class="hidden">
+    <h1>Pengaturan</h1><p class="sub">Tampilan mengikuti Windows 11.</p>
+    <div class="card setrow"><div><b>Ekstraksi cerdas</b><p>Tanpa folder ganda saat arsip punya satu akar.</p></div><span class="switch"></span></div>
+    <div class="card setrow"><div><b>Buka folder sesudah ekstraksi</b><p>Tampilkan hasil di Explorer.</p></div><span class="switch off"></span></div>
+    <div class="card setrow"><div><b>Menu konteks Explorer</b><p>Ekstrak dan buat arsip dari klik kanan.</p></div><span class="switch"></span></div>
+    <div class="infobar">Tema mengikuti sistem Windows (terang/gelap) dengan material Mica.</div>
+   </section>
+  </div>
+ </div>
+</div>
+<dialog id="create"><div class="dlg"><h2>Buat arsip</h2><div class="sub2">proyek · 3 file</div>
+ <div class="field"><label>Format</label><div class="seg"><button class="on">ZIP</button><button>RAR</button><button>7Z</button><button>TAR</button><button>TAR.GZ</button><button>TAR.XZ</button><button>TAR.BZ2</button><button>TAR.ZST</button><button>GZ</button><button>XZ</button><button>BZ2</button><button>ZST</button><button>LZIP</button></div></div>
+ <div class="field"><label>Nama arsip</label><input value="proyek.zip"></div>
+ <div class="field"><label>Ukuran volume (MB, 0 = satu file)</label><input value="0"></div>
+</div><div class="dlgfoot"><button class="btn" onclick="closeDlg('create')">Batal</button><button class="btn primary" onclick="closeDlg('create')">Buat</button></div></dialog>
+<dialog id="extract"><div class="dlg"><h2>Ekstrak arsip</h2><div class="sub2">proyek-akhir.zip — 289 byte</div>
+ <div class="field"><label>Folder tujuan</label><input value="C:\Users\Pengguna\Downloads"></div>
+ <div class="field"><label><input type="checkbox" checked style="width:auto"> Ekstraksi cerdas (tanpa folder ganda)</label></div>
+ <div class="field"><label><input type="checkbox" style="width:auto"> Buka folder sesudah ekstraksi</label></div>
+</div><div class="dlgfoot"><button class="btn" onclick="closeDlg('extract')">Batal</button><button class="btn primary" onclick="closeDlg('extract')">Ekstrak</button></div></dialog>
+<dialog id="hash"><div class="dlg"><h2>Hash file</h2><div class="sub2">proyek-akhir.zip — 289 byte</div>
+ <p style="font-family:Consolas,monospace;font-size:12px;word-break:break-all">SHA-256&nbsp; ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad</p>
+</div><div class="dlgfoot"><button class="btn primary" onclick="closeDlg('hash')">Tutup</button></div></dialog>
+<script>
+function show(id,btn){['home','explorer','settings'].forEach(x=>document.getElementById(x).classList.toggle('hidden',x!==id));document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('active'));if(btn)btn.classList.add('active')}
+function dlg(id){document.getElementById(id).showModal()}
+function closeDlg(id){document.getElementById(id).close()}
+</script></body></html>

@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ExtPeak — UI Mockup (normatif)</title>
+<style>
+  :root{
+    --accent:#0F9D8A; --accent-dark:#0B7A6B; --radius:8px;
+    --bg:#F7F9F9; --surface:#FFFFFF; --surface2:#EEF3F2; --border:#D8E2E0;
+    --text:#17201E; --muted:#5C6B68; --danger:#C0392B; --warn:#B7791F;
+    --row-hover:#EFF7F5; --row-sel:#DDF0EC;
+  }
+  html[data-theme="dark"]{
+    --bg:#121615; --surface:#1B201F; --surface2:#232927; --border:#333B39;
+    --text:#E8EDEB; --muted:#9FB0AB; --row-hover:#1F2A27; --row-sel:#173B34;
+  }
+  *{box-sizing:border-box; font-family:"Segoe UI",system-ui,sans-serif}
+  body{margin:0; background:var(--bg); color:var(--text)}
+  .app{max-width:1180px; margin:24px auto; background:var(--surface); border:1px solid var(--border); border-radius:12px; overflow:hidden}
+  .topbar{display:flex; align-items:center; gap:8px; padding:8px 16px; border-bottom:1px solid var(--border)}
+  .logo{font-weight:700; font-size:17px; margin-right:8px} .logo b{color:var(--accent)}
+  button{border:1px solid var(--border); background:var(--surface); color:var(--text); border-radius:var(--radius); padding:8px 14px; min-height:40px; cursor:pointer; font-size:14px}
+  button:hover{background:var(--row-hover)} button.primary{background:var(--accent); border-color:var(--accent); color:#fff}
+  button.primary:hover{background:var(--accent-dark)} button:disabled{opacity:.45; cursor:not-allowed}
+  button:focus-visible, input:focus-visible, select:focus-visible{outline:2px solid var(--accent); outline-offset:2px}
+  .spacer{flex:1} .kbd{font-size:11px; color:var(--muted); border:1px solid var(--border); border-radius:4px; padding:1px 5px}
+  .main{display:flex; min-height:520px}
+  .sidebar{width:232px; border-right:1px solid var(--border); padding:16px; background:var(--surface)}
+  .sidebar h3{font-size:12px; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); margin:0 0 8px}
+  .recent{display:flex; flex-direction:column; gap:4px}
+  .recent button{text-align:left; border:none; padding:8px; min-height:40px}
+  .recent small{display:block; color:var(--muted); font-size:12px}
+  .content{flex:1; padding:16px; display:flex; flex-direction:column; gap:12px}
+  .crumb{display:flex; gap:4px; align-items:center; font-size:14px}
+  .crumb button{border:none; padding:6px 8px; min-height:32px}
+  table{width:100%; border-collapse:collapse; font-size:14px}
+  th{text-align:left; color:var(--muted); font-weight:600; padding:8px; border-bottom:1px solid var(--border)}
+  td{padding:8px; border-bottom:1px solid var(--border)}
+  tr.sel td{background:var(--row-sel)} tbody tr:hover td{background:var(--row-hover)}
+  .num{text-align:right; font-variant-numeric:tabular-nums}
+  .statusbar{display:flex; gap:16px; padding:8px 16px; border-top:1px solid var(--border); font-size:13px; color:var(--muted)}
+  .drop{border:2px dashed var(--border); border-radius:12px; padding:64px 24px; text-align:center; color:var(--muted)}
+  .drop strong{color:var(--text); font-size:18px; display:block; margin-bottom:8px}
+  .screens{display:flex; gap:8px; flex-wrap:wrap; padding:16px; max-width:1180px; margin:0 auto}
+  .screens button.active{background:var(--accent); color:#fff; border-color:var(--accent)}
+  .dialog{border:1px solid var(--border); border-radius:12px; padding:16px; background:var(--surface2); display:flex; flex-direction:column; gap:12px}
+  .dialog h2{margin:0; font-size:17px}
+  label{font-size:14px; display:flex; flex-direction:column; gap:6px}
+  input,select{border:1px solid var(--border); border-radius:var(--radius); padding:8px 12px; min-height:40px; background:var(--surface); color:var(--text); font-size:14px}
+  .row{display:flex; gap:8px; align-items:center; flex-wrap:wrap}
+  progress{width:100%; height:12px; accent-color:var(--accent)}
+  .hidden{display:none} .note{font-size:13px; color:var(--muted)}
+  .badge{font-size:12px; border:1px solid var(--border); border-radius:999px; padding:2px 8px; color:var(--muted)}
+</style>
+</head>
+<body>
+<nav class="screens" aria-label="Pilih layar mockup">
+  <button data-screen="empty" class="active">Empty state</button>
+  <button data-screen="explorer">Penjelajah arsip</button>
+  <button data-screen="extract">Ekstrak + progress</button>
+  <button data-screen="conflict">Konflik file</button>
+  <button data-screen="create">Buat arsip</button>
+  <button data-screen="password">Password</button>
+  <button data-screen="queue">Antrean</button>
+  <button data-screen="settings">Pengaturan</button>
+  <span class="spacer"></span>
+  <button id="themeBtn">Tema gelap</button>
+</nav>
+
+<div class="app" role="application" aria-label="ExtPeak mockup">
+  <header class="topbar">
+    <span class="logo">Ext<b>Peak</b></span>
+    <button>Buka <span class="kbd">Ctrl+O</span></button>
+    <button class="primary">Ekstrak <span class="kbd">Ctrl+E</span></button>
+    <button>Buat</button>
+    <button>Uji</button>
+    <span class="spacer"></span>
+    <input type="search" placeholder="Cari di arsip… (Ctrl+F)" aria-label="Cari di arsip" style="width:220px">
+  </header>
+  <div class="main">
+    <aside class="sidebar">
+      <h3>Terakhir dibuka</h3>
+      <div class="recent">
+        <button>proyek-akhir.zip<small>C:\Users\Anda\Unduhan · 48,2 MB</small></button>
+        <button>foto-keluarga.7z<small>D:\Arsip · 1,4 GB</small></button>
+        <button>backup-2026.tar.gz<small>D:\Backup · 320 MB</small></button>
+      </div>
+    </aside>
+    <section class="content">
+      <div data-pane="empty">
+        <div class="drop">
+          <strong>Tarik arsip ke sini</strong>
+          ZIP, 7Z, RAR, TAR, GZ, XZ, BZ2, ZST — atau klik Buka (Ctrl+O).
+          <div style="margin-top:16px"><button class="primary">Buka arsip…</button></div>
+        </div>
+        <p class="note">State kosong: satu aksi utama, tanpa elemen dekoratif. Sesuai prinsip Clarity + Hick's Law.</p>
+      </div>
+
+      <div data-pane="explorer" class="hidden">
+        <nav class="crumb" aria-label="Breadcrumb"><button>proyek-akhir.zip</button>›<button>src</button>›<span>komponen</span></nav>
+        <table aria-label="Isi arsip">
+          <thead><tr><th>Nama</th><th class="num">Ukuran</th><th class="num">Terkompresi</th><th>Tanggal</th><th>CRC</th></tr></thead>
+          <tbody>
+            <tr class="sel"><td>📁 komponen</td><td class="num">—</td><td class="num">—</td><td>30 Nov 2026 20:14</td><td>—</td></tr>
+            <tr><td>main.rs</td><td class="num">24,1 KB</td><td class="num">7,3 KB</td><td>30 Nov 2026 20:10</td><td>9F3AC21B</td></tr>
+            <tr><td>README.md</td><td class="num">4,8 KB</td><td class="num">1,9 KB</td><td>29 Nov 2026 18:02</td><td>44D01E77</td></tr>
+            <tr><td>laporan.pdf</td><td class="num">2,6 MB</td><td class="num">2,5 MB</td><td>28 Nov 2026 09:41</td><td>B8120A9C</td></tr>
+          </tbody>
+        </table>
+        <p class="note">Multi-select: Ctrl+klik / Shift+klik / Ctrl+A. Sort: klik judul kolom. Tabel tervirtualisasi untuk 100.000+ entri.</p>
+      </div>
+
+      <div data-pane="extract" class="hidden">
+        <div class="dialog">
+          <h2>Ekstrak 128 file</h2>
+          <label>Folder tujuan<input value="C:\Users\Anda\Unduhan\proyek-akhir"></label>
+          <div class="row"><button>Ekstrak di sini</button><button>Ekstrak ke folder proyek-akhir</button><button class="primary">Ekstrak ke…</button></div>
+          <label>Total<progress value="62" max="100"></progress></label>
+          <label>main.rs<progress value="100" max="100"></progress></label>
+          <p class="note">62% · 18,4 MB/dtk · sisa ±12 dtk</p>
+          <div class="row"><button>Jeda</button><button>Batal</button></div>
+        </div>
+      </div>
+
+      <div data-pane="conflict" class="hidden">
+        <div class="dialog" role="alertdialog" aria-labelledby="conflictTitle">
+          <h2 id="conflictTitle">File sudah ada</h2>
+          <p><strong>README.md</strong> sudah ada di folder tujuan (4,8 KB, 29 Nov 2026). Versi di arsip: 5,1 KB, 30 Nov 2026.</p>
+          <div class="row"><button class="primary">Timpa</button><button>Lewati</button><button>Ganti nama</button></div>
+          <label class="row"><input type="checkbox" style="min-height:auto"> Terapkan ke semua konflik</label>
+        </div>
+      </div>
+
+      <div data-pane="create" class="hidden">
+        <div class="dialog">
+          <h2>Buat arsip</h2>
+          <label>Nama arsip<input value="proyek-akhir.zip"></label>
+          <label>Format<select><option>ZIP</option><option>7Z</option><option>TAR</option><option>TAR.GZ</option><option>TAR.XZ</option><option>TAR.BZ2</option></select></label>
+          <label>Level kompresi<select><option>Normal</option><option>Tercepat</option><option>Maksimum</option><option>Tanpa kompresi</option></select></label>
+          <label>Password (opsional, AES-256)<input type="password" placeholder="Kosongkan bila tanpa password"></label>
+          <div class="row"><button class="primary">Buat</button><button>Batal</button></div>
+        </div>
+      </div>
+
+      <div data-pane="password" class="hidden">
+        <div class="dialog">
+          <h2>Arsip berpassword</h2>
+          <p class="note">foto-keluarga.7z terenkripsi. Password tidak disimpan ke disk.</p>
+          <label>Password<input type="password" autofocus></label>
+          <div class="row"><button class="primary">Buka</button><button>Batal</button></div>
+        </div>
+      </div>
+
+      <div data-pane="queue" class="hidden">
+        <div class="dialog">
+          <h2>Antrean ekstraksi</h2>
+          <p>proyek-akhir.zip <span class="badge">selesai</span></p>
+          <p>foto-keluarga.7z <span class="badge">berjalan 34%</span></p>
+          <p>backup-2026.tar.gz <span class="badge">menunggu</span></p>
+          <div class="row"><button>Jeda semua</button><button>Batalkan antrean</button></div>
+        </div>
+      </div>
+
+      <div data-pane="settings" class="hidden">
+        <div class="dialog">
+          <h2>Pengaturan</h2>
+          <label>Tema<select><option>Ikuti sistem</option><option>Terang</option><option>Gelap</option></select></label>
+          <label>Bahasa<select><option>Indonesia</option><option>English</option></select></label>
+          <label>Folder ekstrak bawaan<input value="Folder arsip"></label>
+          <label class="row"><input type="checkbox" checked style="min-height:auto"> Menu konteks Explorer</label>
+          <label class="row"><input type="checkbox" checked style="min-height:auto"> Daftarkan asosiasi file arsip (tidak memaksa default)</label>
+          <div class="row"><button class="primary">Simpan</button></div>
+        </div>
+      </div>
+    </section>
+  </div>
+  <footer class="statusbar"><span>proyek-akhir.zip</span><span>128 entri</span><span>48,2 MB → 112 MB</span><span class="spacer"></span><span>Siap</span></footer>
+</div>
+<p class="note" style="max-width:1180px;margin:0 auto 24px;padding:0 16px">Mockup normatif ExtPeak: aksen teal #0F9D8A, sudut 8px, grid 8px, target klik ≥40px, hierarki satu aksi utama per layar, state kosong/error/loading eksplisit, shortcut terlihat. Implementasi egui wajib cocok dengan mockup ini (gate visual).</p>
+<script>
+  const panes=document.querySelectorAll('[data-pane]');
+  document.querySelectorAll('[data-screen]').forEach(b=>b.addEventListener('click',()=>{
+    document.querySelectorAll('[data-screen]').forEach(x=>x.classList.remove('active'));
+    b.classList.add('active');
+    panes.forEach(p=>p.classList.toggle('hidden',p.dataset.pane!==b.dataset.screen));
+  }));
+  const themeBtn=document.getElementById('themeBtn');
+  themeBtn.addEventListener('click',()=>{
+    const h=document.documentElement;
+    const dark=h.dataset.theme!=='dark';
+    h.dataset.theme=dark?'dark':'light';
+    themeBtn.textContent=dark?'Tema terang':'Tema gelap';
+  });
+</script>
+</body>
+</html>

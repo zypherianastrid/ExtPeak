@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ExtPeak Fase 8 — Mockup delta NanaZip (normatif)</title>
+<style>
+  :root{--accent:#0F9D8A;--accent-dark:#0B7A6B;--radius:8px;--bg:#F7F9F9;--surface:#FFFFFF;--surface2:#EEF3F2;--border:#D8E2E0;--text:#17201E;--muted:#5C6B68;--row-hover:#EFF7F5;--row-sel:#DDF0EC}
+  *{box-sizing:border-box;font-family:"Segoe UI",system-ui,sans-serif}
+  body{margin:0;background:var(--bg);color:var(--text)}
+  .wrap{max-width:760px;margin:24px auto;padding:0 16px;display:flex;flex-direction:column;gap:16px}
+  .dialog{border:1px solid var(--border);border-radius:12px;padding:20px;background:var(--surface);display:flex;flex-direction:column;gap:12px}
+  .dialog h2{margin:0;font-size:17px}.sub{color:var(--muted);font-size:13px}
+  label{font-size:14px;display:flex;flex-direction:column;gap:6px}
+  input{border:1px solid var(--border);border-radius:var(--radius);padding:8px 12px;min-height:40px;background:var(--surface);color:var(--text);font-size:14px}
+  button{border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:var(--radius);padding:8px 14px;min-height:40px;cursor:pointer;font-size:14px}
+  button.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+  button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  .seg{display:flex;gap:0;border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;flex-wrap:wrap}
+  .seg button{border:none;border-radius:0;min-height:40px}.seg button.active{background:var(--accent);color:#fff}
+  .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.spacer{flex:1}
+  .toggle{display:flex;gap:10px;align-items:center;font-size:14px;min-height:40px}
+  .toggle input{width:20px;height:20px;min-height:20px;accent-color:var(--accent)}
+  table{width:100%;border-collapse:collapse;font-size:13px}
+  th{text-align:left;color:var(--muted);padding:8px;border-bottom:1px solid var(--border)}
+  td{padding:8px;border-bottom:1px solid var(--border);font-family:Consolas,monospace;word-break:break-all}
+  td.algo{font-family:"Segoe UI",system-ui,sans-serif;font-weight:600;white-space:nowrap}
+  .note{font-size:13px;color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <section class="dialog" aria-label="Dialog Buat arsip Fase 8">
+    <h2>Buat arsip</h2>
+    <label>Format
+      <span class="seg" role="group" aria-label="Format arsip">
+        <button>ZIP</button><button>7Z</button><button>TAR</button><button>TAR.GZ</button>
+        <button>TAR.XZ</button><button>TAR.BZ2</button><button>TAR.ZST</button>
+        <button class="active">GZ</button><button>XZ</button><button>BZ2</button><button>ZST</button>
+      </span>
+    </label>
+    <p class="note">GZ/XZ/BZ2/ZST adalah stream satu file: pilih tepat satu file sumber.</p>
+    <label>Ukuran volume (MB, 0 = tanpa belah)
+      <input inputmode="decimal" value="0" aria-label="Ukuran volume dalam MB">
+    </label>
+    <div class="row"><span class="spacer"></span><button class="primary">Buat</button><button>Batal</button></div>
+  </section>
+
+  <section class="dialog" aria-label="Dialog Hash Fase 8">
+    <h2>Hash</h2>
+    <p class="sub">proyek-akhir.zip — 1.204.882 byte</p>
+    <table>
+      <tr><th>Algoritma</th><th>Nilai</th></tr>
+      <tr><td class="algo">CRC32</td><td>8f3a91c2</td></tr>
+      <tr><td class="algo">MD5</td><td>900150983cd24fb0d6963f7d28e17f72</td></tr>
+      <tr><td class="algo">SHA-1</td><td>a9993e364706816aba3e25717850c26c9cd0d89d</td></tr>
+      <tr><td class="algo">SHA-256</td><td>ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad</td></tr>
+      <tr><td class="algo">SHA-512</td><td>ddaf35a193617abacc417349ae20413112e6fa4e89a97ea20a9eeee64b55d39a</td></tr>
+      <tr><td class="algo">BLAKE2b</td><td>ba80a53f981c4d0d6a2797b69f12f6e94c212f14685ac4b74b12bb6fdbffa2d1</td></tr>
+    </table>
+    <div class="row"><span class="spacer"></span><button>Tutup</button></div>
+  </section>
+
+  <section class="dialog" aria-label="Dialog Ekstrak Fase 8">
+    <h2>Ekstrak 24 file</h2>
+    <p class="sub">proyek-akhir.zip</p>
+    <label>Folder tujuan<input value="D:\Unduhan\proyek-akhir"></label>
+    <label class="toggle"><input type="checkbox" checked> Ekstraksi cerdas (tanpa folder ganda)</label>
+    <label class="toggle"><input type="checkbox"> Buka folder sesudah ekstraksi</label>
+    <div class="row"><span class="spacer"></span><button class="primary">Ekstrak</button><button>Batal</button></div>
+  </section>
+
+  <section class="dialog" aria-label="Pengaturan Fase 8">
+    <h2>Pengaturan</h2>
+    <label class="toggle"><input type="checkbox" checked> Ekstraksi cerdas</label>
+    <label class="toggle"><input type="checkbox"> Buka folder sesudah ekstraksi</label>
+    <div class="row"><span class="spacer"></span><button class="primary">Simpan</button><button>Batal</button></div>
+  </section>
+</div>
+</body>
+</html>
